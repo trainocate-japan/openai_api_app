@@ -33,39 +33,3 @@ OpenAI APIでできることを、Google Colabで実行しながら試す教材�
 `%%writefile app.py`のセルでアプリを保存し、その直後の起動セルでColab内に表示します。アプリを書き換えたら起動セルを再実行してください。起動セルはそのまま使う準備用コードです。
 
 Colabの[ポート表示機能](https://github.com/googlecolab/colabtools/blob/main/google/colab/output/_util.py)を使用します。画面が空白の場合は、起動セルを再実行してください。起動ログは`/content/streamlit.log`にあります。
-
-## データと作成したファイル
-
-配布データはリポジトリの`data/`にまとめています。
-
-```text
-data/
-  走れメロス(青空文庫).txt
-  images/                         # 編集する画像とマスク
-  embeddings_data/
-    fine_food_reviews_1k.csv
-    fine_food_reviews_with_embeddings_1k.csv
-    157recipes.csv
-    157recipes_embedding.csv
-```
-
-レビューの埋め込みCSVは`data/embeddings_data/fine_food_reviews_with_embeddings_1k.csv`に配置しています。ノートブックでは`reviews.csv`という短い名前でダウンロードします。
-
-ダウンロードしたデータ、`app.py`、会話履歴、生成画像、音声、レシピの埋め込みは、Colabの`/content`に保存します。必要なファイルはColabの左側のファイル一覧からダウンロードできます。ランタイムを削除すると作成したファイルも消えます。
-
-配布済みの埋め込みと検索文には同じモデルを使用します。レビューCSVにはモデル名がないため、第4章では先頭行の再計算でモデルを照合します。レシピ演習ではその場で`text-embedding-3-small`の埋め込みを作ります。
-
-## 音声について
-
-現行モデルに合わせてRealtime APIを使います。少しずつ届く音声をつなぎ、WAVファイルに保存して再生します。アプリにはAI生成の音声であることを表示します。生成モデルのため、読み上げは原文と完全一致するとは限りません。短い文章から試してください。
-
-## 教材の検証
-
-Colab用コードをローカルで検証するためのテストを`tests/`に置いています。
-
-```bash
-python -m pip install -r requirements-dev.txt
-python -m unittest discover -s tests -v
-```
-
-テストではAPIとColabの機能を模擬します。実APIでの生成やColabのブラウザー表示の確認は含みません。
