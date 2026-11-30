@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+artifacts/
+app.py
+.streamlit/secrets.toml
+speech.py
+speech.wav
+history.json
+generated_image.png
+recipes_embedding.csv

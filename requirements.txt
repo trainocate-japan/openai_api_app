@@ -1,0 +1,12 @@
+# Colabでは各ノートブックが必要なパッケージだけをインストールします。
+# このファイルはローカルの教材検証用です。
+openai[realtime]==3.60.0
+streamlit>=1.49,<2
+tiktoken>=0.12,<1
+pandas>=2.2,<3
+numpy>=2,<3
+Pillow>=11,<13
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
+seaborn>=0.13,<1
+ipython>=8,<10
